@@ -121,9 +121,12 @@ export async function initiateSTKPush({
   const tillNumber = process.env.DARAJA_TILL_NUMBER || '1987690';
   const passkey = process.env.DARAJA_PASSKEY || SANDBOX_PASSKEY;
   const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const netlifyUrl = process.env.URL;
   const defaultCallbackUrl = vercelHost
     ? `https://${vercelHost}/api/mpesa/callback`
-    : 'https://mydomain.co.ke/api/mpesa/callback';
+    : netlifyUrl
+      ? `${netlifyUrl.replace(/\/$/, '')}/api/mpesa/callback`
+      : 'https://mydomain.co.ke/api/mpesa/callback';
   const callbackUrl = process.env.DARAJA_CALLBACK_URL || defaultCallbackUrl;
 
   // In Sandbox with 174379, Safaricom requires 'CustomerPayBillOnline'. In Live Buy Goods, it uses 'CustomerBuyGoodsOnline'.
